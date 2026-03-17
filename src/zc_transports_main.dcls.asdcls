@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZC_TRANSPORTS_MAIN'
+@MappingRole: true
+define role ZC_TRANSPORTS_MAIN {
+  grant select on ZC_TRANSPORTS_MAIN
+  where INHERITING CONDITIONS FROM ENTITY ZR_TRANSPORTS_MAIN REPLACING { ROOT WITH _BaseEntity };
+}

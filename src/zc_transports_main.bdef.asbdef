@@ -1,0 +1,42 @@
+
+
+
+
+projection implementation in class ZBP_C_TRANSPORTS_MAIN unique;
+strict ( 2 );
+extensible;
+use draft;
+use side effects;
+
+
+
+
+
+
+define behavior for ZC_TRANSPORTS_MAIN alias ZcTransportsMain
+extensible
+use etag
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+
+
+  use association _SubTasks { create;  with draft;  }
+}
+
+
+define behavior for ZC_SUBTASK_MAIN alias SubTask
+{
+  use update;
+  use delete;
+    use action releaseSubTask;
+
+  use association _Transport {  with draft; }
+}

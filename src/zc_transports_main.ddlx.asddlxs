@@ -1,0 +1,111 @@
+@Metadata.layer: #CORE
+@UI.headerInfo.title.type: #STANDARD
+@UI.headerInfo.title.value: 'TransportID'
+@UI.headerInfo.description.type: #STANDARD
+@UI.headerInfo.description.value: 'TransportID'
+annotate view ZC_TRANSPORTS_MAIN with
+{
+  @EndUserText.label: 'TransportID'
+  @UI.facet: [ {
+    label: 'General Information', 
+    id: 'GeneralInfo', 
+    purpose: #STANDARD, 
+    position: 10 , 
+    type: #IDENTIFICATION_REFERENCE
+  },
+   { 
+    label: 'Sub-Tasks',
+    id: 'SubTasks',
+    purpose: #STANDARD,
+    type: #LINEITEM_REFERENCE,
+    position: 20,
+    targetElement: '_SubTasks'
+    } ]
+  @UI.identification: [ {
+    position: 10 , 
+    label: 'TransportID'
+  } ]
+  @UI.lineItem: [ {
+    position: 10 , 
+    label: 'Transport ID'
+  } ]
+  TransportID;
+  
+  @UI.identification: [ {
+    position: 20 
+  } ]
+  @UI.lineItem: [ {
+    position: 20 
+  } ]
+  @UI.selectionField: [ {
+    position: 20 
+  } ]
+  
+  @EndUserText.label: 'Transport Type'
+  TransportType;
+  
+  @EndUserText.label: 'Is Released'
+  @UI.identification: [ {
+    position: 30 , 
+    label: 'Is Released'
+  } ]
+  @UI.lineItem: [ {
+    position: 30 , 
+    label: 'Is Released'
+  } ]
+  @UI.selectionField: [ {
+    position: 30 
+  } ]
+  IsReleased;
+  
+  @UI.identification: [ {
+    position: 40 
+  } ]
+  @UI.lineItem: [ {
+    position: 40 
+  } ]
+  @UI.selectionField: [ {
+    position: 40 
+  } ]
+  CreatedBy;
+  
+  @UI.identification: [ {
+    position: 50 
+  } ]
+  @UI.lineItem: [ {
+    position: 50 
+  } ]
+  @UI.selectionField: [ {
+    position: 50 
+  } ]
+  CreatedAt;
+
+  
+  @EndUserText.label: 'Released At'
+  @UI.identification: [ {
+    position: 90 , 
+    label: 'Released At'
+  } ]
+  @UI.lineItem: [ {
+    position: 90 , 
+    label: 'Released At'
+  } ]
+  @UI.selectionField: [ {
+    position: 90 
+  } ]
+  ReleasedAt;
+  
+  @EndUserText.label: '_BaseEntity'
+  @UI.identification: [ {
+    position: 100 , 
+    label: '_BaseEntity'
+  } ]
+  @UI.lineItem: [ {
+    position: 100 , 
+    label: '_BaseEntity'
+  } ]
+  @UI.selectionField: [ {
+    position: 100 
+  } ]
+  _BaseEntity;
+}

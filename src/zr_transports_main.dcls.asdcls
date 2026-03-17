@@ -1,0 +1,7 @@
+@EndUserText.label: 'Access Control for Transports'
+@MappingRole: true
+define role ZR_TRANSPORTS_MAIN {
+  grant select on ZR_TRANSPORTS_MAIN
+  where CreatedBy = aspect user 
+     or ( ) = aspect pfcg_auth( ZTRANS_ADM,  ACTVT = '03' ); 
+}

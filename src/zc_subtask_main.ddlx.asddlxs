@@ -1,0 +1,70 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+    typeName: 'Sub-Task',
+    typeNamePlural: 'Sub-Tasks',
+    title: { type: #STANDARD, value: 'Description' }
+}
+annotate view ZC_SUBTASK_MAIN with
+{
+  @UI.facet: [ {
+      id:            'SubTaskInfo',
+      purpose:       #STANDARD,
+      type:          #IDENTIFICATION_REFERENCE,
+      label:         'Sub-Task Details',
+      position:      10
+  } ]
+
+  @UI.hidden: true
+  SubtaskId;
+
+  @UI.hidden: true
+  TransportId;
+
+  @EndUserText.label: 'Description'
+  @UI.lineItem:       [ { position: 10 } ]
+  @UI.identification: [ { position: 10 } ]
+  Description;
+
+  @EndUserText.label: 'Owner'
+  @UI.lineItem:       [ { position: 20 } ]
+  @UI.identification: [ { position: 20 } ]
+  Owner;
+
+  @UI.lineItem:       [ { position: 30 } ]
+  @UI.identification: [ { position: 30 } ]
+  @EndUserText.label: 'Subtask Type'
+  SubtaskType;
+
+
+    
+  @UI.lineItem: [ 
+    { position: 40, label: 'Status' }
+  ]
+  @UI.identification: [ 
+    { position: 40, label: 'Status' },
+    { type: #FOR_ACTION, dataAction: 'releaseSubTask', label: 'Release Sub-Task' }
+  ]
+  @UI.selectionField: [ { position: 40 } ]
+  @EndUserText.label: 'Sub-Task Status'
+  Status;
+  
+  
+  @EndUserText.label: 'Created At'
+  @UI.lineItem:       [ { position: 50 } ]
+  @UI.identification: [
+    { position: 50, label: 'Created At' }]
+  CreatedAt;
+  
+
+  @UI.lineItem: [ { position: 60, label: 'Transport Type' } ]
+  ParentTransportType;
+
+
+  @UI.lineItem: [ { position: 70, label: 'Transport Created By' } ]
+  ParentCreatedBy;
+  
+
+  @UI.lineItem: [ { position: 80, label: 'Transport release status:' } ]
+  ParentIsReleased;
+  
+}

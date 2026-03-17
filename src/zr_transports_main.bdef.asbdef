@@ -1,0 +1,94 @@
+managed implementation in class ZBP_R_TRANSPORTS_MAIN unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_TRANSPORTS_MAIN alias ZrTransportsMain
+persistent table ZTRANSPORT_TABLE
+extensible
+draft table ZTRNSPRT_MAIN_D
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master( global )
+{
+  field ( readonly )
+   TransportID,
+   CreatedBy,
+   CreatedAt,
+   LastChangedBy,
+   LastChangedAt,
+   LocalLastChangedAt;
+
+  field ( numbering : managed )
+   TransportID;
+
+
+  create;
+  update;
+  delete;
+
+  association _SubTasks { create; with draft; }
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+
+   validation validateReleaseDate on save {create; update; field IsReleased, ReleasedAt; }
+   validation validateTranspotType on save {create; update; field TransportType; }
+
+
+  mapping for ZTRANSPORT_TABLE corresponding extensible
+  {
+    TransportID = TRANSPORT_ID;
+    TransportType = TRANSPORT_TYPE;
+    IsReleased = IS_RELEASED;
+    CreatedBy = CREATED_BY;
+    CreatedAt = CREATED_AT;
+    LastChangedBy = LAST_CHANGED_BY;
+    LastChangedAt = LAST_CHANGED_AT;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+    ReleasedAt = RELEASED_AT;
+  }
+
+}
+
+
+define behavior for ZR_SUBTASK_MAIN alias SubTask
+persistent table ZTRANS_TASKS
+draft table ztrans_tasks_d
+lock dependent by _Transport
+authorization dependent by _Transport
+etag master LocalLastChangedAt
+{
+  update;
+  delete;
+
+
+  field ( readonly ) TransportID, SubtaskID, Owner, CreatedAt, Status;
+  field ( numbering : managed ) SubtaskID;
+  field ( readonly : update ) SubtaskType;
+
+
+   determination setDefaultStatus on modify { create; }
+   action ( features : instance ) releaseSubTask result [1] $self;
+
+
+  // This links the child back to the parent
+  association _Transport { with draft; }
+
+  mapping for ZTRANS_TASKS
+  {
+    SubtaskID = subtask_id;
+    TransportID = transport_id;
+    Description = description;
+    Owner = owner;
+    SubtaskType = subtask_type;
+    Status = status;
+    CreatedAt = created_at;
+    LocalLastChangedAt = local_last_changed_at;
+    LastChangedAt = last_changed_at;
+    LastChangedBy = last_changed_by;
+  }
+}
